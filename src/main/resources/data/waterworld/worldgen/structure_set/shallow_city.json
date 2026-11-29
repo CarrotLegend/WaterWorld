@@ -14,9 +14,15 @@
     }
   ],
   "placement": {
-    "type": "minecraft:random_spread",
-    "spacing": 32,
-    "separation": 12,
+    "type": "waterworld:city_group",
+    "region_size_chunks": 32,
+    "group_frequency": 1.0,
+    "group_min_count": 16,
+    "group_max_count": 24,
+    "group_average_count": 20,
+    "min_building_gap": 5,
+    "preferred_max_building_gap": 20,
+    "max_building_gap": 50,
     "salt": 73180211
   }
 }

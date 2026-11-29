@@ -14,6 +14,7 @@ import net.minecraft.core.QuartPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -88,7 +89,14 @@ public final class RandomNbtStructure extends Structure {
             return Optional.empty();
         }
 
-        ResourceLocation id = selectTemplate(context);
+        ResourceLocation id = selectTemplate(context.random());
+        return templateBounds(context, id)
+                .flatMap(bounds -> planTemplate(context, id, bounds, context.chunkPos()))
+                .flatMap(plan -> createPiece(context, plan)
+                        .map(piece -> new GenerationStub(plan.center(), builder -> builder.addPiece(piece))));
+    }
+
+    Optional<BoundingBox> templateBounds(GenerationContext context, ResourceLocation id) {
         ResourceLocation structureId = context.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(this);
         StructureTemplate template;
         try {
@@ -103,24 +111,20 @@ public final class RandomNbtStructure extends Structure {
             return Optional.empty();
         }
 
-        StructureProcessorList processorList = context.registryAccess().registryOrThrow(Registries.PROCESSOR_LIST).get(processors);
-        if (processorList == null) {
-            LOGGER.error("Missing processor list {} for structure {} (template {})", processors, structureId, id);
-            return Optional.empty();
-        }
+        return Optional.of(template.getBoundingBox(new StructurePlaceSettings().setRotation(rotation), BlockPos.ZERO));
+    }
 
-        ChunkPos chunk = context.chunkPos();
+    Optional<PlannedTemplate> planTemplate(GenerationContext context, ResourceLocation id, BoundingBox relative, ChunkPos chunk) {
         int centerX = chunk.getMiddleBlockX();
         int centerZ = chunk.getMiddleBlockZ();
-        BoundingBox relative = template.getBoundingBox(new StructurePlaceSettings().setRotation(rotation), BlockPos.ZERO);
-        int x = centerX - (relative.minX() + (relative.getXSpan() - 1) / 2);
-        int z = centerZ - (relative.minZ() + (relative.getZSpan() - 1) / 2);
-        int minX = x + relative.minX();
-        int maxX = x + relative.maxX();
-        int minZ = z + relative.minZ();
-        int maxZ = z + relative.maxZ();
+        BoundingBox footprint = footprint(relative, chunk);
+        int minX = footprint.minX();
+        int maxX = footprint.maxX();
+        int minZ = footprint.minZ();
+        int maxZ = footprint.maxZ();
 
         if (!withinReferenceRadius(chunk, minX, maxX, minZ, maxZ)) {
+            ResourceLocation structureId = context.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(this);
             LOGGER.error("Template {} for structure {} extends beyond the structure reference radius", id, structureId);
             return Optional.empty();
         }
@@ -141,14 +145,42 @@ public final class RandomNbtStructure extends Structure {
             return Optional.empty();
         }
 
-        BlockPos origin = new BlockPos(x, y - relative.minY(), z);
-        return Optional.of(new GenerationStub(new BlockPos(centerX, y, centerZ),
-                builder -> builder.addPiece(new RandomNbtStructurePiece(context.structureTemplateManager(),
-                        id, origin, rotation, processors, processorList))));
+        BlockPos origin = new BlockPos(minX - relative.minX(), y - relative.minY(), minZ - relative.minZ());
+        return Optional.of(new PlannedTemplate(id, origin, new BlockPos(centerX, y, centerZ),
+                new BoundingBox(minX, y, minZ, maxX, (int) top, maxZ)));
     }
 
-    private ResourceLocation selectTemplate(GenerationContext context) {
-        int choice = context.random().nextInt(totalWeight);
+    static BoundingBox footprint(BoundingBox relative, ChunkPos chunk) {
+        int width = relative.getXSpan();
+        int depth = relative.getZSpan();
+        int minX = chunk.getMiddleBlockX() - (width - 1) / 2;
+        int minZ = chunk.getMiddleBlockZ() - (depth - 1) / 2;
+        return new BoundingBox(minX, 0, minZ, minX + width - 1, 0, minZ + depth - 1);
+    }
+
+    boolean acceptsStartBiome(GenerationContext context, BlockPos center) {
+        return biomes().contains(context.biomeSource().getNoiseBiome(QuartPos.fromBlock(center.getX()),
+                QuartPos.fromBlock(center.getY()), QuartPos.fromBlock(center.getZ()), context.randomState().sampler()));
+    }
+
+    Optional<RandomNbtStructurePiece> createPiece(GenerationContext context, PlannedTemplate plan) {
+        StructureProcessorList processorList = context.registryAccess().registryOrThrow(Registries.PROCESSOR_LIST).get(processors);
+        if (processorList == null) {
+            LOGGER.error("Missing processor list {} for structure {} (template {})", processors,
+                    context.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(this), plan.template());
+            return Optional.empty();
+        }
+        if (context.structureTemplateManager().get(plan.template()).isEmpty()) {
+            LOGGER.error("Missing planned template {} for structure {}", plan.template(),
+                    context.registryAccess().registryOrThrow(Registries.STRUCTURE).getKey(this));
+            return Optional.empty();
+        }
+        return Optional.of(new RandomNbtStructurePiece(context.structureTemplateManager(),
+                plan.template(), plan.origin(), rotation, processors, processorList));
+    }
+
+    ResourceLocation selectTemplate(RandomSource random) {
+        int choice = random.nextInt(totalWeight);
         for (WeightedTemplate entry : templates) {
             choice -= entry.weight();
             if (choice < 0) {
@@ -193,6 +225,9 @@ public final class RandomNbtStructure extends Structure {
     @Override
     public StructureType<?> type() {
         return ModWorldgen.RANDOM_NBT_STRUCTURE.get();
+    }
+
+    record PlannedTemplate(ResourceLocation template, BlockPos origin, BlockPos center, BoundingBox bounds) {
     }
 
     private record WeightedTemplate(ResourceLocation template, int weight) {
