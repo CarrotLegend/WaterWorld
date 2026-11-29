@@ -26,9 +26,9 @@ ordering="NONE"
 side="BOTH"
 
 [[dependencies.waterworld]]
-modId="lostcities"
+modId="immersiveengineering"
 mandatory=true
-versionRange="[1.20-7.5.9]"
+versionRange="[1.20.1-10.2.0-183]"
 ordering="AFTER"
 side="BOTH"
 

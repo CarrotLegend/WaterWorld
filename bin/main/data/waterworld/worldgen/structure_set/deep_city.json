@@ -1,0 +1,22 @@
+{
+  "structures": [
+    {
+      "structure": "waterworld:deep_city_small",
+      "weight": 10
+    },
+    {
+      "structure": "waterworld:deep_city_medium",
+      "weight": 5
+    },
+    {
+      "structure": "waterworld:deep_city_large",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 32,
+    "separation": 12,
+    "salt": 73180213
+  }
+}

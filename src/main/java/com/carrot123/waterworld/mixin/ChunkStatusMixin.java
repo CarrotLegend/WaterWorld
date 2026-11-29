@@ -2,6 +2,7 @@ package com.carrot123.waterworld.mixin;
 
 import com.carrot123.waterworld.worldgen.OceanFlood;
 import com.carrot123.waterworld.worldgen.OceanWorld;
+import com.carrot123.waterworld.worldgen.structure.RandomNbtStructure;
 import com.mojang.datafixers.util.Either;
 import net.minecraft.server.level.ChunkHolder;
 import net.minecraft.server.level.ServerLevel;
@@ -29,11 +30,20 @@ public class ChunkStatusMixin {
                                  Function<ChunkAccess, CompletableFuture<Either<ChunkAccess, ChunkHolder.ChunkLoadingFailure>>> full,
                                  List<ChunkAccess> chunks,
                                  CallbackInfoReturnable<CompletableFuture<Either<ChunkAccess, ChunkHolder.ChunkLoadingFailure>>> cir) {
-        if ((Object) this == ChunkStatus.LIGHT && level.dimension().equals(Level.OVERWORLD) && OceanWorld.isOcean(generator)) {
-            ChunkAccess chunk = chunks.get(chunks.size() / 2);
-            if (!chunk.getStatus().isOrAfter(ChunkStatus.LIGHT)) {
-                OceanFlood.finish(chunk, OceanWorld.sea(generator), OceanWorld.isLayered(generator));
-            }
+        ChunkStatus target = (ChunkStatus) (Object) this;
+        if ((target != ChunkStatus.FEATURES && target != ChunkStatus.LIGHT)
+                || !level.dimension().equals(Level.OVERWORLD) || !OceanWorld.isOcean(generator)) {
+            return;
+        }
+        ChunkAccess chunk = chunks.get(chunks.size() / 2);
+        if (chunk.getStatus().isOrAfter(target)) {
+            return;
+        }
+        boolean cityChunk = chunk.getAllReferences().entrySet().stream().anyMatch(entry ->
+                entry.getKey() instanceof RandomNbtStructure structure && structure.usesWaterworldOcean()
+                        && !entry.getValue().isEmpty());
+        if (cityChunk == (target == ChunkStatus.FEATURES)) {
+            OceanFlood.finish(chunk, OceanWorld.sea(generator), OceanWorld.isLayered(generator));
         }
     }
 }

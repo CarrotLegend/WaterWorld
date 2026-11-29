@@ -180,6 +180,42 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": {
+        "type": "minecraft:uniform",
+        "min": 1,
+        "max": 2
+      },
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "immersiveengineering:light_engineering",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "immersiveengineering:heavy_engineering",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "immersiveengineering:rs_engineering",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "immersiveengineering:blueprint",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{blueprint:\"electrode\"}"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

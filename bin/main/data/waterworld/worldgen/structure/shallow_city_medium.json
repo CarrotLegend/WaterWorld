@@ -1,0 +1,37 @@
+{
+  "type": "waterworld:random_nbt_structure",
+  "biomes": "#waterworld:has_structure/shallow_city",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {},
+  "height_offset": 0,
+  "heightmap": "OCEAN_FLOOR_WG",
+  "rotation": "none",
+  "processors": "waterworld:underwater_city",
+  "waterworld_ocean_only": true,
+  "require_full_biome": true,
+  "underwater": true,
+  "max_floor_variation": 8,
+  "templates": [
+    {
+      "template": "waterworld:underwater_city/medium/medium_building_1",
+      "weight": 1
+    },
+    {
+      "template": "waterworld:underwater_city/medium/medium_building_2",
+      "weight": 1
+    },
+    {
+      "template": "waterworld:underwater_city/medium/medium_building_3",
+      "weight": 1
+    },
+    {
+      "template": "waterworld:underwater_city/medium/medium_building_4",
+      "weight": 1
+    },
+    {
+      "template": "waterworld:underwater_city/medium/medium_building_5",
+      "weight": 1
+    }
+  ]
+}
