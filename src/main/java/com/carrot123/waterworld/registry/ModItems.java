@@ -1,9 +1,12 @@
 package com.carrot123.waterworld.registry;
 
+import com.carrot123.waterworld.item.BigKettleItem;
 import com.carrot123.waterworld.item.ElectricEelGeneratorItem;
+import com.carrot123.waterworld.item.LuckyRouletteItem;
 import com.carrot123.waterworld.item.DivingInstrumentItem;
 import com.carrot123.waterworld.item.OxygenMachineItem;
 import com.carrot123.waterworld.item.RecyclingStationItem;
+import com.carrot123.waterworld.item.ScratchCardItem;
 import com.carrot123.waterworld.item.SeawaterFilterItem;
 import com.carrot123.waterworld.item.armor.DivingSuitItem;
 import com.carrot123.waterworld.item.armor.DivingSuitMaterial;
@@ -17,6 +20,7 @@ import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.RegisterEvent;
@@ -24,6 +28,18 @@ import net.minecraftforge.registries.RegistryObject;
 
 @Mod.EventBusSubscriber(modid = "waterworld", bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ModItems {
+    public static final RegistryObject<Item> SCRATCH_CARD = RegistryObject.create(
+            ResourceLocation.fromNamespaceAndPath("waterworld", "scratch_card"), Registries.ITEM, "waterworld");
+    public static final RegistryObject<Item> DIAMOND_SCRATCH_CARD = RegistryObject.create(
+            ResourceLocation.fromNamespaceAndPath("waterworld", "diamond_scratch_card"), Registries.ITEM, "waterworld");
+    public static final RegistryObject<Item> NETHERITE_SCRATCH_CARD = RegistryObject.create(
+            ResourceLocation.fromNamespaceAndPath("waterworld", "netherite_scratch_card"), Registries.ITEM, "waterworld");
+    public static final RegistryObject<Item> NETHER_STAR_SCRATCH_CARD = RegistryObject.create(
+            ResourceLocation.fromNamespaceAndPath("waterworld", "nether_star_scratch_card"), Registries.ITEM, "waterworld");
+    public static final RegistryObject<Item> TITANIUM_ALLOY = RegistryObject.create(
+            ResourceLocation.fromNamespaceAndPath("waterworld", "titanium_alloy"), Registries.ITEM, "waterworld");
+    public static final RegistryObject<Item> BIG_KETTLE = RegistryObject.create(
+            ResourceLocation.fromNamespaceAndPath("waterworld", "big_kettle"), Registries.ITEM, "waterworld");
     public static final RegistryObject<Item> SCRAP_IRON = RegistryObject.create(
             ResourceLocation.fromNamespaceAndPath("waterworld", "scrap_iron"), Registries.ITEM, "waterworld");
     public static final RegistryObject<Item> SCREW = RegistryObject.create(
@@ -37,6 +53,20 @@ public class ModItems {
 
     @SubscribeEvent
     public static void registerItems(RegisterEvent event) {
+        event.register(Registries.ITEM, ModBlocks.LUCKY_ROULETTE.getId(),
+                () -> new LuckyRouletteItem(ModBlocks.LUCKY_ROULETTE.get(), new Item.Properties().stacksTo(64)));
+        event.register(Registries.ITEM, ModBlocks.TRADING_TERMINAL.getId(),
+                () -> new BlockItem(ModBlocks.TRADING_TERMINAL.get(), new Item.Properties().stacksTo(64)));
+        event.register(Registries.ITEM, SCRATCH_CARD.getId(),
+                () -> new ScratchCardItem(Items.EMERALD, new Item.Properties().stacksTo(64)));
+        event.register(Registries.ITEM, DIAMOND_SCRATCH_CARD.getId(),
+                () -> new ScratchCardItem(Items.DIAMOND, new Item.Properties().stacksTo(64)));
+        event.register(Registries.ITEM, NETHERITE_SCRATCH_CARD.getId(),
+                () -> new ScratchCardItem(Items.NETHERITE_SCRAP, new Item.Properties().stacksTo(64)));
+        event.register(Registries.ITEM, NETHER_STAR_SCRATCH_CARD.getId(),
+                () -> new ScratchCardItem(Items.NETHER_STAR, new Item.Properties().stacksTo(64)));
+        event.register(Registries.ITEM, TITANIUM_ALLOY.getId(), () -> new Item(new Item.Properties().stacksTo(64)));
+        event.register(Registries.ITEM, BIG_KETTLE.getId(), () -> new BigKettleItem(new Item.Properties().stacksTo(1)));
         event.register(Registries.ITEM, ModBlocks.ELECTRIC_AIR_COMPRESSOR.getId(),
                 () -> new OxygenMachineItem(ModBlocks.ELECTRIC_AIR_COMPRESSOR.get(), new Item.Properties()));
         event.register(Registries.ITEM, ModBlocks.ELECTROLYTIC_OXYGEN_GENERATOR.getId(),

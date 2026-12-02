@@ -1,22 +1,28 @@
 package com.carrot123.waterworld.item.armor;
 
+import com.carrot123.waterworld.client.renderer.DivingSuitClientExtensions;
 import com.carrot123.waterworld.pressure.DivingSuitType;
 import com.carrot123.waterworld.menu.OxygenTankMenu;
 import java.util.List;
+import java.util.function.Consumer;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import software.bernie.geckolib.animatable.GeoItem;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
-public final class DivingSuitItem extends ArmorItem {
+public final class DivingSuitItem extends ArmorItem implements GeoItem {
     private static final String TOOLTIP = "tooltip.waterworld.diving_suit.";
     private final DivingSuitMaterial material;
+    private final AnimatableInstanceCache animationCache = GeckoLibUtil.createInstanceCache(this);
 
     public DivingSuitItem(DivingSuitMaterial material, Type type, Properties properties) {
         super(material, type, properties);
@@ -28,8 +34,17 @@ public final class DivingSuitItem extends ArmorItem {
     }
 
     @Override
-    public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, @Nullable String type) {
-        return material.texture(slot == EquipmentSlot.LEGS);
+    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+        consumer.accept(new DivingSuitClientExtensions());
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return animationCache;
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
     }
 
     @Override

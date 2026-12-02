@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "waterworld:electric_air_compressor",
-    "waterworld:electrolytic_oxygen_generator"
+    "waterworld:electrolytic_oxygen_generator",
+    "waterworld:trading_terminal",
+    "waterworld:lucky_roulette"
   ]
 }

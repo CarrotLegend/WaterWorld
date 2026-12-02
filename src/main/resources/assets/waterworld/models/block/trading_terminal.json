@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "waterworld:block/trading_terminal_front",
+    "side": "waterworld:block/trading_terminal_side",
+    "top": "waterworld:block/trading_terminal_top"
+  }
+}

@@ -2,6 +2,7 @@ package com.carrot123.waterworld.registry;
 
 import com.carrot123.waterworld.blockentity.ElectricEelGeneratorBlockEntity;
 import com.carrot123.waterworld.blockentity.FishingBoxBlockEntity;
+import com.carrot123.waterworld.blockentity.LuckyRouletteBlockEntity;
 import com.carrot123.waterworld.blockentity.OxygenMachineBlockEntity;
 import com.carrot123.waterworld.blockentity.RecyclingStationBlockEntity;
 import com.carrot123.waterworld.blockentity.SeawaterFilterBlockEntity;
@@ -15,6 +16,8 @@ import net.minecraftforge.registries.RegistryObject;
 
 @Mod.EventBusSubscriber(modid = "waterworld", bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ModBlockEntities {
+    public static final RegistryObject<BlockEntityType<LuckyRouletteBlockEntity>> LUCKY_ROULETTE =
+            RegistryObject.create(ModBlocks.LUCKY_ROULETTE.getId(), Registries.BLOCK_ENTITY_TYPE, "waterworld");
     public static final RegistryObject<BlockEntityType<SeawaterFilterBlockEntity>> SEAWATER_FILTER =
             RegistryObject.create(ModBlocks.SEAWATER_FILTER.getId(), Registries.BLOCK_ENTITY_TYPE, "waterworld");
     public static final RegistryObject<BlockEntityType<ElectricEelGeneratorBlockEntity>> ELECTRIC_EEL_GENERATOR =
@@ -31,6 +34,8 @@ public class ModBlockEntities {
 
     @SubscribeEvent
     public static void registerBlockEntities(RegisterEvent event) {
+        event.register(Registries.BLOCK_ENTITY_TYPE, LUCKY_ROULETTE.getId(), () -> BlockEntityType.Builder.of(
+                LuckyRouletteBlockEntity::new, ModBlocks.LUCKY_ROULETTE.get()).build(null));
         event.register(Registries.BLOCK_ENTITY_TYPE, ELECTRIC_AIR_COMPRESSOR.getId(), () -> BlockEntityType.Builder.of(
                 OxygenMachineBlockEntity::new, ModBlocks.ELECTRIC_AIR_COMPRESSOR.get()).build(null));
         event.register(Registries.BLOCK_ENTITY_TYPE, ELECTROLYTIC_OXYGEN_GENERATOR.getId(), () -> BlockEntityType.Builder.of(

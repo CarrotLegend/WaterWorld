@@ -23,10 +23,6 @@ public enum DivingSuitMaterial implements ArmorMaterial {
         return suit;
     }
 
-    public String texture(boolean leggings) {
-        return "minecraft:textures/models/armor/" + base.getName() + (leggings ? "_layer_2.png" : "_layer_1.png");
-    }
-
     @Override
     public int getDurabilityForType(ArmorItem.Type type) {
         return base.getDurabilityForType(type);
