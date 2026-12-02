@@ -119,5 +119,9 @@
   "tooltip.waterworld.big_kettle.unclean": "状态：未净化",
   "tooltip.waterworld.big_kettle.clean": "状态：干净",
   "tooltip.waterworld.big_kettle.uses": "剩余饮用次数：%s/%s",
-  "tooltip.waterworld.big_kettle.requires_thirst": "饮用需要 Thirst Was Taken 1.20.1-1.4.0 提供的口渴功能。"
+  "tooltip.waterworld.big_kettle.requires_thirst": "饮用需要 Thirst Was Taken 1.20.1-1.4.0 提供的口渴功能。",
+  "entity.waterworld.giant_squid": "巨大乌贼",
+  "item.waterworld.giant_squid_spawn_egg": "巨大乌贼刷怪蛋",
+  "item.waterworld.giant_ink_sac": "超大墨囊",
+  "tooltip.waterworld.giant_ink_sac": "副手持有时，通过钓鱼召唤巨大乌贼。"
 }

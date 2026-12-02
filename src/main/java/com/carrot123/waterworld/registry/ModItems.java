@@ -2,6 +2,7 @@ package com.carrot123.waterworld.registry;
 
 import com.carrot123.waterworld.item.BigKettleItem;
 import com.carrot123.waterworld.item.ElectricEelGeneratorItem;
+import com.carrot123.waterworld.item.GiantInkSacItem;
 import com.carrot123.waterworld.item.LuckyRouletteItem;
 import com.carrot123.waterworld.item.DivingInstrumentItem;
 import com.carrot123.waterworld.item.OxygenMachineItem;
@@ -21,6 +22,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.RegisterEvent;
@@ -40,6 +42,10 @@ public class ModItems {
             ResourceLocation.fromNamespaceAndPath("waterworld", "titanium_alloy"), Registries.ITEM, "waterworld");
     public static final RegistryObject<Item> BIG_KETTLE = RegistryObject.create(
             ResourceLocation.fromNamespaceAndPath("waterworld", "big_kettle"), Registries.ITEM, "waterworld");
+    public static final RegistryObject<Item> GIANT_SQUID_SPAWN_EGG = RegistryObject.create(
+            ResourceLocation.fromNamespaceAndPath("waterworld", "giant_squid_spawn_egg"), Registries.ITEM, "waterworld");
+    public static final RegistryObject<Item> GIANT_INK_SAC = RegistryObject.create(
+            ResourceLocation.fromNamespaceAndPath("waterworld", "giant_ink_sac"), Registries.ITEM, "waterworld");
     public static final RegistryObject<Item> SCRAP_IRON = RegistryObject.create(
             ResourceLocation.fromNamespaceAndPath("waterworld", "scrap_iron"), Registries.ITEM, "waterworld");
     public static final RegistryObject<Item> SCREW = RegistryObject.create(
@@ -53,6 +59,9 @@ public class ModItems {
 
     @SubscribeEvent
     public static void registerItems(RegisterEvent event) {
+        event.register(Registries.ITEM, GIANT_SQUID_SPAWN_EGG.getId(), () ->
+                new ForgeSpawnEggItem(ModEntities.GIANT_SQUID, 0x191A31, 0x9172B5, new Item.Properties()));
+        event.register(Registries.ITEM, GIANT_INK_SAC.getId(), GiantInkSacItem::new);
         event.register(Registries.ITEM, ModBlocks.LUCKY_ROULETTE.getId(),
                 () -> new LuckyRouletteItem(ModBlocks.LUCKY_ROULETTE.get(), new Item.Properties().stacksTo(64)));
         event.register(Registries.ITEM, ModBlocks.TRADING_TERMINAL.getId(),

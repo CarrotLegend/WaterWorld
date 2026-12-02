@@ -119,5 +119,9 @@
   "tooltip.waterworld.big_kettle.unclean": "State: Unpurified",
   "tooltip.waterworld.big_kettle.clean": "State: Clean",
   "tooltip.waterworld.big_kettle.uses": "Drinks remaining: %s/%s",
-  "tooltip.waterworld.big_kettle.requires_thirst": "Drinking requires the thirst system from Thirst Was Taken 1.20.1-1.4.0."
+  "tooltip.waterworld.big_kettle.requires_thirst": "Drinking requires the thirst system from Thirst Was Taken 1.20.1-1.4.0.",
+  "entity.waterworld.giant_squid": "Giant Squid",
+  "item.waterworld.giant_squid_spawn_egg": "Giant Squid Spawn Egg",
+  "item.waterworld.giant_ink_sac": "Giant Ink Sac",
+  "tooltip.waterworld.giant_ink_sac": "Hold in your offhand while fishing to summon the Giant Squid."
 }
