@@ -2,6 +2,7 @@ package com.carrot123.waterworld.blockentity;
 
 import com.carrot123.waterworld.block.LuckyRouletteBlock;
 import com.carrot123.waterworld.registry.ModBlockEntities;
+import com.carrot123.waterworld.registry.ModSounds;
 import com.carrot123.waterworld.roulette.RouletteRound;
 import com.carrot123.waterworld.roulette.RouletteRules;
 import com.carrot123.waterworld.roulette.RouletteSavedData;
@@ -198,12 +199,16 @@ public final class LuckyRouletteBlockEntity extends BlockEntity {
                 owner.displayClientMessage(Component.translatable(won ? "roulette.waterworld.won" : "roulette.waterworld.lost",
                         lastPocket), true);
             }
-            server.playSound(null, worldPosition, won ? SoundEvents.EXPERIENCE_ORB_PICKUP : SoundEvents.NOTE_BLOCK_BASS.value(),
-                    SoundSource.BLOCKS, 0.75F, 1.0F);
-            if (!won) {
+            if (won) {
+                server.playSound(null, worldPosition, SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.BLOCKS, 0.75F, 1.0F);
+                if (owner != null) {
+                    claim(owner);
+                }
+            } else {
                 round = null;
-            } else if (owner != null) {
-                claim(owner);
+                if (owner != null) {
+                    owner.playNotifySound(ModSounds.ROULETTE_FAILURE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
+                }
             }
             sync(server);
         } else if (round.ticks() % 20 == 0) {

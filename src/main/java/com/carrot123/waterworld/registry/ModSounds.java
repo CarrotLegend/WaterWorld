@@ -12,6 +12,8 @@ import net.minecraftforge.registries.RegistryObject;
 public final class ModSounds {
     public static final RegistryObject<SoundEvent> FISHING_TREASURE = RegistryObject.create(
             ResourceLocation.fromNamespaceAndPath("waterworld", "fishing_treasure"), Registries.SOUND_EVENT, "waterworld");
+    public static final RegistryObject<SoundEvent> ROULETTE_FAILURE = RegistryObject.create(
+            ResourceLocation.fromNamespaceAndPath("waterworld", "roulette_failure"), Registries.SOUND_EVENT, "waterworld");
 
     private ModSounds() {
     }
@@ -20,5 +22,7 @@ public final class ModSounds {
     public static void register(RegisterEvent event) {
         event.register(Registries.SOUND_EVENT, FISHING_TREASURE.getId(),
                 () -> SoundEvent.createVariableRangeEvent(FISHING_TREASURE.getId()));
+        event.register(Registries.SOUND_EVENT, ROULETTE_FAILURE.getId(),
+                () -> SoundEvent.createVariableRangeEvent(ROULETTE_FAILURE.getId()));
     }
 }

@@ -6,5 +6,10 @@
       { "name": "waterworld:yinxiao3", "weight": 1 },
       { "name": "waterworld:yinxiao4", "weight": 1 }
     ]
+  },
+  "roulette_failure": {
+    "sounds": [
+      "waterworld:roulette_failure"
+    ]
   }
 }
