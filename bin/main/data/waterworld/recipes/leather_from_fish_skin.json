@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "waterworld:fish_skin" },
+    { "item": "waterworld:fish_skin" },
+    { "item": "waterworld:fish_skin" },
+    { "item": "waterworld:fish_skin" }
+  ],
+  "result": {
+    "item": "minecraft:leather",
+    "count": 1
+  }
+}

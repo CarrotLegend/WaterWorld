@@ -16,7 +16,9 @@
     "HeatPurificationRecipeMixin",
     "DivingChestplateBreakMixin",
     "FishingHookTreasureMixin",
-    "FishingTreasureLootMixin"
+    "FishingTreasureLootMixin",
+    "FishFilletResultMixin",
+    "AquacultureFishingWeightsMixin"
   ],
   "client": [
     "CreateWorldScreenMixin",

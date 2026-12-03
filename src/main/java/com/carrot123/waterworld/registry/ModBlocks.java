@@ -2,6 +2,7 @@ package com.carrot123.waterworld.registry;
 
 import com.carrot123.waterworld.block.ElectricEelGeneratorBlock;
 import com.carrot123.waterworld.block.FishingBoxBlock;
+import com.carrot123.waterworld.block.FishSellingBoxBlock;
 import com.carrot123.waterworld.block.LuckyRouletteBlock;
 import com.carrot123.waterworld.block.OxygenMachineBlock;
 import com.carrot123.waterworld.block.RecyclingStationBlock;
@@ -33,6 +34,8 @@ public class ModBlocks {
             ResourceLocation.fromNamespaceAndPath("waterworld", "recycling_station"), Registries.BLOCK, "waterworld");
     public static final RegistryObject<Block> FISHING_BOX = RegistryObject.create(
             ResourceLocation.fromNamespaceAndPath("waterworld", "fishing_box"), Registries.BLOCK, "waterworld");
+    public static final RegistryObject<Block> FISH_SELLING_BOX = RegistryObject.create(
+            ResourceLocation.fromNamespaceAndPath("waterworld", "fish_selling_box"), Registries.BLOCK, "waterworld");
     public static final RegistryObject<Block> ADVANCED_FISHING_BOX = RegistryObject.create(
             ResourceLocation.fromNamespaceAndPath("waterworld", "advanced_fishing_box"), Registries.BLOCK, "waterworld");
     public static final RegistryObject<OxygenMachineBlock> ELECTRIC_AIR_COMPRESSOR = RegistryObject.create(
@@ -42,6 +45,8 @@ public class ModBlocks {
 
     @SubscribeEvent
     public static void registerBlocks(RegisterEvent event) {
+        event.register(Registries.BLOCK, FISH_SELLING_BOX.getId(),
+                () -> new FishSellingBoxBlock(BlockBehaviour.Properties.of().strength(2.5F).sound(SoundType.WOOD)));
         event.register(Registries.BLOCK, LUCKY_ROULETTE.getId(), () -> new LuckyRouletteBlock(
                 BlockBehaviour.Properties.of().strength(2.5F, 6.0F).sound(SoundType.WOOD).noOcclusion()));
         event.register(Registries.BLOCK, TRADING_TERMINAL.getId(), () -> new TradingTerminalBlock(

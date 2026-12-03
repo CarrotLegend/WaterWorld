@@ -24,7 +24,6 @@
   "item.waterworld.nether_star_scratch_card": "下界之星刮刮乐",
   "item.waterworld.scratch_card.payout": "获得 %1$s 个%2$s",
   "item.waterworld.scratch_card.possible_payouts": "可能获得的%1$s数量：%2$s、%3$s、%4$s、%5$s、%6$s",
-  "item.waterworld.titanium_alloy": "钛合金",
   "trading.waterworld.buy": "购买",
   "trading.waterworld.exchange": "兑换",
   "trading.waterworld.forward": "正向兑换",
@@ -123,5 +122,9 @@
   "entity.waterworld.giant_squid": "巨大乌贼",
   "item.waterworld.giant_squid_spawn_egg": "巨大乌贼刷怪蛋",
   "item.waterworld.giant_ink_sac": "超大墨囊",
-  "tooltip.waterworld.giant_ink_sac": "副手持有时，通过钓鱼召唤巨大乌贼。"
+  "tooltip.waterworld.giant_ink_sac": "副手持有时，通过钓鱼召唤巨大乌贼。",
+  "item.waterworld.fish_skin": "鱼皮",
+  "block.waterworld.fish_selling_box": "卖鱼箱",
+  "tooltip.waterworld.fish_weight": "重量：%s kg",
+  "message.waterworld.fish_selling_box.sold": "已出售 %s kg 的鱼，获得 %s 个绿宝石。"
 }

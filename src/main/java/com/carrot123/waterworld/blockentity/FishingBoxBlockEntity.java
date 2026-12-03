@@ -1,6 +1,7 @@
 package com.carrot123.waterworld.blockentity;
 
 import com.carrot123.waterworld.block.FishingBoxBlock;
+import com.carrot123.waterworld.fishing.FishWeights;
 import com.carrot123.waterworld.registry.ModBlockEntities;
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -117,7 +118,9 @@ public class FishingBoxBlockEntity extends BaseContainerBlockEntity {
                     .withLuck(advanced ? 5.0F : 0.0F)
                     .create(LootContextParamSets.FISHING);
             LootTable table = level.getServer().getLootData().getLootTable(BuiltInLootTables.FISHING);
-            for (ItemStack stack : table.getRandomItems(params)) {
+            List<ItemStack> catches = table.getRandomItems(params);
+            FishWeights.weighCatch(catches, level.getRandom());
+            for (ItemStack stack : catches) {
                 if (!stack.isEmpty()) {
                     pending.add(stack.copy());
                 }

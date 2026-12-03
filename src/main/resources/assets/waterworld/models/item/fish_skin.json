@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "waterworld:item/titanium_alloy"
+    "layer0": "waterworld:item/fish_skin"
   }
 }

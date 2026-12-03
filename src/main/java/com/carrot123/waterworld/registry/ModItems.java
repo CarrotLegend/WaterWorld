@@ -38,14 +38,14 @@ public class ModItems {
             ResourceLocation.fromNamespaceAndPath("waterworld", "netherite_scratch_card"), Registries.ITEM, "waterworld");
     public static final RegistryObject<Item> NETHER_STAR_SCRATCH_CARD = RegistryObject.create(
             ResourceLocation.fromNamespaceAndPath("waterworld", "nether_star_scratch_card"), Registries.ITEM, "waterworld");
-    public static final RegistryObject<Item> TITANIUM_ALLOY = RegistryObject.create(
-            ResourceLocation.fromNamespaceAndPath("waterworld", "titanium_alloy"), Registries.ITEM, "waterworld");
     public static final RegistryObject<Item> BIG_KETTLE = RegistryObject.create(
             ResourceLocation.fromNamespaceAndPath("waterworld", "big_kettle"), Registries.ITEM, "waterworld");
     public static final RegistryObject<Item> GIANT_SQUID_SPAWN_EGG = RegistryObject.create(
             ResourceLocation.fromNamespaceAndPath("waterworld", "giant_squid_spawn_egg"), Registries.ITEM, "waterworld");
     public static final RegistryObject<Item> GIANT_INK_SAC = RegistryObject.create(
             ResourceLocation.fromNamespaceAndPath("waterworld", "giant_ink_sac"), Registries.ITEM, "waterworld");
+    public static final RegistryObject<Item> FISH_SKIN = RegistryObject.create(
+            ResourceLocation.fromNamespaceAndPath("waterworld", "fish_skin"), Registries.ITEM, "waterworld");
     public static final RegistryObject<Item> SCRAP_IRON = RegistryObject.create(
             ResourceLocation.fromNamespaceAndPath("waterworld", "scrap_iron"), Registries.ITEM, "waterworld");
     public static final RegistryObject<Item> SCREW = RegistryObject.create(
@@ -56,12 +56,17 @@ public class ModItems {
             ResourceLocation.fromNamespaceAndPath("waterworld", "pressure_gauge"), Registries.ITEM, "waterworld");
     public static final RegistryObject<Item> DIVING_COMPUTER = RegistryObject.create(
             ResourceLocation.fromNamespaceAndPath("waterworld", "diving_computer"), Registries.ITEM, "waterworld");
+    public static final RegistryObject<Item> TITANIUM_ALLOY_INGOT = RegistryObject.create(
+            ResourceLocation.fromNamespaceAndPath("waterworld", "titanium_alloy_ingot"), Registries.ITEM, "waterworld");
 
     @SubscribeEvent
     public static void registerItems(RegisterEvent event) {
+        event.register(Registries.ITEM, ModBlocks.FISH_SELLING_BOX.getId(),
+                () -> new BlockItem(ModBlocks.FISH_SELLING_BOX.get(), new Item.Properties().stacksTo(64)));
         event.register(Registries.ITEM, GIANT_SQUID_SPAWN_EGG.getId(), () ->
                 new ForgeSpawnEggItem(ModEntities.GIANT_SQUID, 0x191A31, 0x9172B5, new Item.Properties()));
         event.register(Registries.ITEM, GIANT_INK_SAC.getId(), GiantInkSacItem::new);
+        event.register(Registries.ITEM, FISH_SKIN.getId(), () -> new Item(new Item.Properties().stacksTo(64)));
         event.register(Registries.ITEM, ModBlocks.LUCKY_ROULETTE.getId(),
                 () -> new LuckyRouletteItem(ModBlocks.LUCKY_ROULETTE.get(), new Item.Properties().stacksTo(64)));
         event.register(Registries.ITEM, ModBlocks.TRADING_TERMINAL.getId(),
@@ -74,7 +79,6 @@ public class ModItems {
                 () -> new ScratchCardItem(Items.NETHERITE_SCRAP, new Item.Properties().stacksTo(64)));
         event.register(Registries.ITEM, NETHER_STAR_SCRATCH_CARD.getId(),
                 () -> new ScratchCardItem(Items.NETHER_STAR, new Item.Properties().stacksTo(64)));
-        event.register(Registries.ITEM, TITANIUM_ALLOY.getId(), () -> new Item(new Item.Properties().stacksTo(64)));
         event.register(Registries.ITEM, BIG_KETTLE.getId(), () -> new BigKettleItem(new Item.Properties().stacksTo(1)));
         event.register(Registries.ITEM, ModBlocks.ELECTRIC_AIR_COMPRESSOR.getId(),
                 () -> new OxygenMachineItem(ModBlocks.ELECTRIC_AIR_COMPRESSOR.get(), new Item.Properties()));

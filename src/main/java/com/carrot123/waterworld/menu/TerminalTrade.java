@@ -9,7 +9,7 @@ import net.minecraft.world.item.Items;
 
 public enum TerminalTrade {
     SCRATCH_CARD(0, Items.EMERALD, 10, ModItems.SCRATCH_CARD, 1),
-    TITANIUM_ALLOY(1, Items.NETHER_STAR, 2, ModItems.TITANIUM_ALLOY, 1),
+    TITANIUM_ALLOY(1, Items.NETHER_STAR, 2, ModItems.TITANIUM_ALLOY_INGOT, 1),
     EMERALD_TO_DIAMOND(2, Items.EMERALD, 64, () -> Items.DIAMOND, 1),
     DIAMOND_TO_EMERALD(3, Items.DIAMOND, 1, () -> Items.EMERALD, 64),
     DIAMOND_TO_SCRAP(4, Items.DIAMOND, 64, () -> Items.NETHERITE_SCRAP, 1),

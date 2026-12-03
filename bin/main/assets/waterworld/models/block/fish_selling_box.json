@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "waterworld:block/fish_selling_box_front",
+    "side": "waterworld:block/fish_selling_box_side",
+    "top": "waterworld:block/fish_selling_box_top"
+  }
+}

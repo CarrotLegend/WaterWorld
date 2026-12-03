@@ -24,7 +24,6 @@
   "item.waterworld.nether_star_scratch_card": "Nether Star Scratch Card",
   "item.waterworld.scratch_card.payout": "Won %1$s × %2$s",
   "item.waterworld.scratch_card.possible_payouts": "Possible rewards (%1$s): %2$s, %3$s, %4$s, %5$s, or %6$s",
-  "item.waterworld.titanium_alloy": "Titanium Alloy",
   "trading.waterworld.buy": "Buy",
   "trading.waterworld.exchange": "Exchange",
   "trading.waterworld.forward": "Forward",
@@ -123,5 +122,9 @@
   "entity.waterworld.giant_squid": "Giant Squid",
   "item.waterworld.giant_squid_spawn_egg": "Giant Squid Spawn Egg",
   "item.waterworld.giant_ink_sac": "Giant Ink Sac",
-  "tooltip.waterworld.giant_ink_sac": "Hold in your offhand while fishing to summon the Giant Squid."
+  "tooltip.waterworld.giant_ink_sac": "Hold in your offhand while fishing to summon the Giant Squid.",
+  "item.waterworld.fish_skin": "Fish Skin",
+  "block.waterworld.fish_selling_box": "Fish Selling Box",
+  "tooltip.waterworld.fish_weight": "Weight: %s kg",
+  "message.waterworld.fish_selling_box.sold": "Sold a %s kg fish for %s emeralds."
 }

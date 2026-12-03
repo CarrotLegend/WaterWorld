@@ -28,6 +28,11 @@
           "type": "minecraft:item",
           "name": "waterworld:circuit_board",
           "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "name": "waterworld:giant_ink_sac",
+          "weight": 10
         }
       ],
       "rolls": 1.0
